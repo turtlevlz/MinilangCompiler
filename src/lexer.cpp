@@ -1,4 +1,5 @@
 #include <cctype>
+#include "error.h"
 #include "lexer.h"
 #include <string>
 #include "token.h"
@@ -83,6 +84,7 @@ Token Lexer::readNum()
 Token Lexer::readStr()
 {
     std::string str;
+    int strLine = line, strCol = col;
     next();
 
     while (pos < src.size() && src[pos] != '"')
@@ -97,6 +99,8 @@ Token Lexer::readStr()
     }
     else
     {
+        error("Unclosed string starting at: [" + std::to_string(strLine) + ":" + std::to_string(strCol) + "]",
+        "Lexical", line, col);
         return create(UNKNOWN, str);
     }
 
@@ -135,6 +139,7 @@ Token Lexer::readSym()
 
     if (SYMBOL.count(sym)) return create(SYMBOLS, sym);
 
+    error("Unrecognized character '" + sym + "'", "Lexical", line, col);
     return create(UNKNOWN, sym);
 }
 
