@@ -7,7 +7,7 @@ enum TokenType
     ID, // [A-Za-z_][A-Za-z0-9_]*
     INT_LIT, // [0-9]+
     FLOAT_LIT, // [0-9] + "." + [0-9]+
-    STRING_LIT, // "[*]"
+    STRING_LIT, // "*"
     OP_ARITH, // +, -, *, / 
     OP_RELATE, // <, <=, >, >=, ==, !=
     OP_LOGIC, // &&, ||, !

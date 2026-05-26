@@ -128,6 +128,7 @@ Token Lexer::readOp()
     if (RELATE_OP.count(op)) return create(OP_RELATE, op);
     if (LOGIC_OP.count(op)) return create(OP_LOGIC, op);
 
+    error("Unrecognized operator '" + op + "'", "Lexical", line, col);
     return create(UNKNOWN, op);
 }
 
