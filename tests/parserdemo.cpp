@@ -14,6 +14,7 @@ int main()
         if (x == 10)
         {
             print(name);
+        }
         else
         {
             print("goodbye");
