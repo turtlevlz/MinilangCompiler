@@ -12,7 +12,8 @@ enum TokenType
     OP_RELATE, // <, <=, >, >=, ==, !=
     OP_LOGIC, // &&, ||, !
     SYMBOLS, // (, ), {, }, ;, =
-    UNKNOWN // Unrecognized tokens
+    UNKNOWN, // Unrecognized tokens
+    END // EOF
 };
 
 struct Token

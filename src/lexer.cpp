@@ -144,50 +144,41 @@ Token Lexer::readSym()
     return create(UNKNOWN, sym);
 }
 
+Token Lexer::nextToken()
+{
+    epsilon();
+
+    if (pos >= src.size()) return create(END, "");
+
+    char c = src[pos];
+
+    if (std::isalpha(c) || c == '_') return readWord();
+    if (std::isdigit(c)) return readNum();
+    if (c == '"') return readStr();
+    if(c == '/' && pos + 1 < src.size() && src[pos + 1] == '/')
+    {
+        while (pos < src.size() && src[pos] != '\n')
+        {
+            next();
+        }
+        return nextToken();
+    }
+    if (
+        c == '+' || c == '-' || c == '*' || c == '/' || c == '<' ||
+        c == '>' || c == '!' || c == '&' || c == '|' ||
+        (c == '=' && (pos + 1) < src.size() && src[pos + 1] == '=') 
+    ) return readOp();
+
+    return readSym();
+}
+
 std::vector<Token> Lexer::tokenize()
 {
     std::vector<Token> tokens;
-    
-    while (pos < src.size())
+    Token tok;
+    while ((tok = nextToken()).type != END)
     {
-        epsilon();
-
-        if (pos >= src.size()) break;
-
-        char c = src[pos];
-
-        if (std::isalpha(c) || c == '_')
-        {
-            tokens.push_back(readWord());
-        }
-        else if (std::isdigit(c))
-        {
-            tokens.push_back(readNum());
-        }
-        else if (c == '"')
-        {
-            tokens.push_back(readStr());
-        }
-        else if(c == '/' && pos + 1 < src.size() && src[pos + 1] == '/')
-        {
-            while (pos < src.size() && src[pos] != '\n')
-            {
-                next();
-            }
-        }
-        else if (
-            c == '+' || c == '-' || c == '*' || c == '/' || c == '<' ||
-            c == '>' || c == '!' || c == '&' || c == '|' ||
-            (c == '=' && (pos + 1) < src.size() && src[pos + 1] == '=') 
-        )
-        {
-            tokens.push_back(readOp());
-        }
-        else
-        {
-            tokens.push_back(readSym());
-        }
+        tokens.push_back(tok);
     }
-
     return tokens;
 }

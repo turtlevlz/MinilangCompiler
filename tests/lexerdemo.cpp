@@ -1,6 +1,6 @@
 #include <iostream>
-#include "lexer.h"
-#include "token.h"
+#include "../src/lexer.h"
+#include "../src/token.h"
 
 int main()
 {

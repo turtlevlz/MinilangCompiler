@@ -32,5 +32,6 @@ class Lexer
 
     public:
     Lexer(const std::string& src);
+    Token nextToken();
     std::vector<Token> tokenize();
 };
