@@ -1,40 +1,40 @@
 #pragma once
-#include "lexer.h"
+#include "./ast.h"
+#include "./lexer.h"
+#include "./token.h"
 #include <string>
-#include "token.h"
 #include <vector>
 
-class Parser
-{
-    private:
+class Parser {
+  private:
     Lexer lexer;
     Token current;
-    
+
     void match(TokenType expected, std::string label);
 
-    void parseProgram();
-    void parseItemList();
-    void parseItem();
-    void parseDeclaration();
+    programNode *parseProgram();
+    void parseItemList(std::vector<Node *> &items);
+    Node *parseItem();
+    declNode *parseDeclaration();
     void parseType();
-    void parseStatement();
-    void parseBlock();
-    void parseAssign();
-    void parsePrint();
-    void parseIfStmt();
-    void parseElsePart();
-    void parseWhileStmt();
-    void parseExpr();
-    void parseLogicOR();
-    void parseLogicAND();
-    void parseEquality();
-    void parseRelation();
-    void parseTerm();
-    void parseFactor();
-    void parseUnary();
-    void parsePrimary();
+    Node *parseStatement();
+    blockNode *parseBlock();
+    assignNode *parseAssign();
+    printNode *parsePrint();
+    ifNode *parseIfStmt();
+    Node *parseElsePart();
+    whileNode *parseWhileStmt();
+    Node *parseExpr();
+    Node *parseLogicOR();
+    Node *parseLogicAND();
+    Node *parseEquality();
+    Node *parseRelation();
+    Node *parseTerm();
+    Node *parseFactor();
+    Node *parseUnary();
+    Node *parsePrimary();
 
-    public:
-    Parser(const std::string& src);
-    void parse();
+  public:
+    Parser(const std::string &src);
+    programNode *parse();
 };

@@ -1,23 +1,21 @@
 #pragma once
+#include "./token.h"
 #include <string>
-#include <vector>
 #include <unordered_set>
-#include "token.h"
+#include <vector>
 
-const std::unordered_set<std::string> RESERVED_WORDS = 
-{
-    "var", "int", "float", "bool", "string",
-    "if", "else", "while", "print", "true", "false"
-};
+const std::unordered_set<std::string> RESERVED_WORDS = {
+    "var",  "int",   "float", "bool", "string", "if",
+    "else", "while", "print", "true", "false"};
 
-const std::unordered_set<std::string> ARITH_OP = { "+", "-", "*", "/"};
-const std::unordered_set<std::string> RELATE_OP = { "<", "<=", ">", ">=", "==", "!="};
-const std::unordered_set<std::string> LOGIC_OP = { "&&", "||", "!"};
-const std::unordered_set<std::string> SYMBOL = { "(", ")", "{", "}", ";", "="};
+const std::unordered_set<std::string> ARITH_OP = {"+", "-", "*", "/"};
+const std::unordered_set<std::string> RELATE_OP = {"<",  "<=", ">",
+                                                   ">=", "==", "!="};
+const std::unordered_set<std::string> LOGIC_OP = {"&&", "||", "!"};
+const std::unordered_set<std::string> SYMBOL = {"(", ")", "{", "}", ";", "="};
 
-class Lexer
-{
-    private:
+class Lexer {
+  private:
     std::string src;
     int pos, line, col;
 
@@ -30,8 +28,8 @@ class Lexer
     Token readOp();
     Token readSym();
 
-    public:
-    Lexer(const std::string& src);
+  public:
+    Lexer(const std::string &src);
     Token nextToken();
     std::vector<Token> tokenize();
 };

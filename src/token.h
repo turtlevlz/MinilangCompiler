@@ -1,23 +1,21 @@
-#pragma once 
+#pragma once
 #include <string>
 
-enum TokenType
-{
+enum TokenType {
     RESERVED,
-    ID, // [A-Za-z_][A-Za-z0-9_]*
-    INT_LIT, // [0-9]+
-    FLOAT_LIT, // [0-9] + "." + [0-9]+
+    ID,         // [A-Za-z_][A-Za-z0-9_]*
+    INT_LIT,    // [0-9]+
+    FLOAT_LIT,  // [0-9] + "." + [0-9]+
     STRING_LIT, // "*"
-    OP_ARITH, // +, -, *, / 
-    OP_RELATE, // <, <=, >, >=, ==, !=
-    OP_LOGIC, // &&, ||, !
-    SYMBOLS, // (, ), {, }, ;, =
-    UNKNOWN, // Unrecognized tokens
-    END // EOF
+    OP_ARITH,   // +, -, *, /
+    OP_RELATE,  // <, <=, >, >=, ==, !=
+    OP_LOGIC,   // &&, ||, !
+    SYMBOLS,    // (, ), {, }, ;, =
+    UNKNOWN,    // Unrecognized tokens
+    END         // EOF
 };
 
-struct Token
-{
+struct Token {
     TokenType type;
     std::string value;
     int line, col;

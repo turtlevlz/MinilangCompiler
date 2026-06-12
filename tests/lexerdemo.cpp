@@ -1,58 +1,42 @@
-#include <iostream>
 #include "../src/lexer.h"
 #include "../src/token.h"
+#include <iostream>
+#include <string>
+#include <vector>
 
-int main()
-{
+int main() {
     // lexer demo
 
     std::string src = R"(
-        var int x = 10;
-        var float y = 3.14;
-        var string name = "hello";
-        var bool test = true;
-        var bool real = false;
-
-        if (x == 10)
-        {
-            print(name);
-        }
-        else
-        {
-            print("goodbye");
-        }
-
-        // comment
-        while (x > 0)
-        {
-            x = x - 1;
-        }
+var int x;
+var int y;
+var bool activo;
+x = 10;
+y = 0;
+activo = true;
+while (x > 0 && activo) {
+    y = y + x;
+    x = x - 1;
+    if (y >= 30) {
+        activo = false;
+    } else {
+        print(y);
+    }
+}
     )";
 
     Lexer lexer(src);
     std::vector<Token> tokens = lexer.tokenize();
 
     const std::string TOKEN_NAMES[] = {
-        "RESERVED",
-        "ID",
-        "INT_LIT",
-        "FLOAT_LIT",
-        "STRING_LIT",
-        "OP_ARIT",
-        "OP_RELATE",
-        "OP_LOGIC",
-        "SYMBOL",
-        "UNKNOWN"
-    };
+        "RESERVED", "ID",        "INT_LIT",  "FLOAT_LIT", "STRING_LIT",
+        "OP_ARIT",  "OP_RELATE", "OP_LOGIC", "SYMBOL",    "UNKNOWN"};
 
-    for (const Token& tok : tokens)
-    {
+    for (const Token &tok : tokens) {
         std::cout << "token: " << TOKEN_NAMES[tok.type]
-                    << " value: " << tok.value
-                    << " line: " << tok.line
-                    << " col: " << tok.col
-                    << "\n";
+                  << " value: " << tok.value << " line: " << tok.line
+                  << " col: " << tok.col << "\n";
     }
 
-    return 0; 
+    return 0;
 }

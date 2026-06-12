@@ -1,31 +1,26 @@
-#include <iostream>
-#include "../src/lexer.h"
 #include "../src/parser.h"
-#include "../src/token.h"
+#include <iostream>
+#include <string>
 
-int main()
-{
+int main() {
     std::string src = R"(
-        var int x = 10;
-        var float y = 3.14;
-        var string name = "hello";
-        var bool flag = true;
+var int x;
+var int y;
+var bool activo;
 
-        if (x == 10)
-        {
-            print(name);
-        }
-        else
-        {
-            print("goodbye");
-        }
+x = 10;
+y = 0;
+activo = true;
 
-        while (x > 0)
-        {
-            x = x - 1;
-        }
-
-        var int z = (x + y) * 2;
+while (x > 0 && activo) {
+    y = y + x;
+    x = x - 1;
+    if (y >= 30) {
+        activo = false;
+    } else {
+        print(y);
+    }
+}
     )";
 
     Parser parser(src);

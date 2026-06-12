@@ -1,51 +1,42 @@
+#include "./lexer.h"
+#include "./error.h"
+#include "./token.h"
 #include <cctype>
-#include "error.h"
-#include "lexer.h"
 #include <string>
-#include "token.h"
 #include <unordered_set>
 #include <vector>
 
-bool isReserved(const std::string& word)
-{
+bool isReserved(const std::string &word) {
     return RESERVED_WORDS.count(word) > 0;
 }
 
-Lexer::Lexer(const std::string& source) : src(source), pos(0), line(1), col(1) {};
+Lexer::Lexer(const std::string &source)
+    : src(source), pos(0), line(1), col(1) {}
 
-void Lexer::next()
-{
-    if (src[pos] == '\n')
-    {
+void Lexer::next() {
+    if (src[pos] == '\n') {
         line++;
         col = 1;
-    }
-    else
-    {
+    } else {
         col++;
     }
     pos++;
 }
 
-void Lexer::epsilon()
-{
-    while (pos < src.size() && std::isspace(src[pos]))
-    {
+void Lexer::epsilon() {
+    while (pos < src.size() && std::isspace(src[pos])) {
         next();
     }
 }
 
-Token Lexer::create(TokenType type, std::string value)
-{
-    return { type, value, line, col};
+Token Lexer::create(TokenType type, std::string value) {
+    return {type, value, line, col};
 }
 
-Token Lexer::readWord()
-{
+Token Lexer::readWord() {
     std::string word;
 
-    while (pos < src.size() && (std::isalnum(src[pos]) || src[pos] == '_'))
-    {
+    while (pos < src.size() && (std::isalnum(src[pos]) || src[pos] == '_')) {
         word += src[pos];
         next();
     }
@@ -54,23 +45,20 @@ Token Lexer::readWord()
     return create(type, word);
 }
 
-Token Lexer::readNum()
-{
+Token Lexer::readNum() {
     std::string num;
 
-    while (pos < src.size() && std::isdigit(src[pos]))
-    {
+    while (pos < src.size() && std::isdigit(src[pos])) {
         num += src[pos];
         next();
     }
 
-    if (pos < src.size() && src[pos] == '.' && (pos + 1) < src.size() && std::isdigit(src[pos + 1]))
-    {
+    if (pos < src.size() && src[pos] == '.' && (pos + 1) < src.size() &&
+        std::isdigit(src[pos + 1])) {
         num += src[pos];
         next();
 
-        while (pos < src.size() && std::isdigit(src[pos]))
-        {
+        while (pos < src.size() && std::isdigit(src[pos])) {
             num += src[pos];
             next();
         }
@@ -78,106 +66,100 @@ Token Lexer::readNum()
         return create(FLOAT_LIT, num);
     }
 
-    return create(INT_LIT, num); 
+    return create(INT_LIT, num);
 }
 
-Token Lexer::readStr()
-{
+Token Lexer::readStr() {
     std::string str;
     int strLine = line, strCol = col;
     next();
 
-    while (pos < src.size() && src[pos] != '"')
-    {
+    while (pos < src.size() && src[pos] != '"') {
         str += src[pos];
         next();
     }
 
-    if (pos < src.size() && src[pos] == '"')
-    {
+    if (pos < src.size() && src[pos] == '"') {
         next();
-    }
-    else
-    {
-        error("Unclosed string starting at: [" + std::to_string(strLine) + ":" + std::to_string(strCol) + "]",
-        "Lexical", line, col);
+    } else {
+        error("Unclosed string starting at: [" + std::to_string(strLine) + ":" +
+                  std::to_string(strCol) + "]",
+              "Lexical", line, col);
         return create(UNKNOWN, str);
     }
 
     return create(STRING_LIT, str);
 }
 
-Token Lexer::readOp()
-{
+Token Lexer::readOp() {
     std::string op;
     op += src[pos];
     next();
 
-    if (pos < src.size())
-    {
+    if (pos < src.size()) {
         std::string twoChar = op + src[pos];
 
-        if (LOGIC_OP.count(twoChar) || RELATE_OP.count(twoChar))
-        {
+        if (LOGIC_OP.count(twoChar) || RELATE_OP.count(twoChar)) {
             op = twoChar;
             next();
         }
     }
 
-    if (ARITH_OP.count(op)) return create(OP_ARITH, op);
-    if (RELATE_OP.count(op)) return create(OP_RELATE, op);
-    if (LOGIC_OP.count(op)) return create(OP_LOGIC, op);
+    if (ARITH_OP.count(op))
+        return create(OP_ARITH, op);
+    if (RELATE_OP.count(op))
+        return create(OP_RELATE, op);
+    if (LOGIC_OP.count(op))
+        return create(OP_LOGIC, op);
 
     error("Unrecognized operator '" + op + "'", "Lexical", line, col);
     return create(UNKNOWN, op);
 }
 
-Token Lexer::readSym()
-{
+Token Lexer::readSym() {
     std::string sym;
     sym += src[pos];
     next();
 
-    if (SYMBOL.count(sym)) return create(SYMBOLS, sym);
+    if (SYMBOL.count(sym))
+        return create(SYMBOLS, sym);
 
     error("Unrecognized character '" + sym + "'", "Lexical", line, col);
     return create(UNKNOWN, sym);
 }
 
-Token Lexer::nextToken()
-{
+Token Lexer::nextToken() {
     epsilon();
 
-    if (pos >= src.size()) return create(END, "");
+    if (pos >= src.size())
+        return create(END, "");
 
     char c = src[pos];
 
-    if (std::isalpha(c) || c == '_') return readWord();
-    if (std::isdigit(c)) return readNum();
-    if (c == '"') return readStr();
-    if(c == '/' && pos + 1 < src.size() && src[pos + 1] == '/')
-    {
-        while (pos < src.size() && src[pos] != '\n')
-        {
+    if (std::isalpha(c) || c == '_')
+        return readWord();
+    if (std::isdigit(c))
+        return readNum();
+    if (c == '"')
+        return readStr();
+    if (c == '/' && pos + 1 < src.size() && src[pos + 1] == '/') {
+        while (pos < src.size() && src[pos] != '\n') {
             next();
         }
         return nextToken();
     }
-    if (
-        c == '+' || c == '-' || c == '*' || c == '/' || c == '<' ||
-        c == '>' || c == '!' || c == '&' || c == '|' ||
-        (c == '=' && (pos + 1) < src.size() && src[pos + 1] == '=') 
-    ) return readOp();
+    if (c == '+' || c == '-' || c == '*' || c == '/' || c == '<' || c == '>' ||
+        c == '!' || c == '&' || c == '|' ||
+        (c == '=' && (pos + 1) < src.size() && src[pos + 1] == '='))
+        return readOp();
 
     return readSym();
 }
 
-std::vector<Token> Lexer::tokenize()
-{
+std::vector<Token> Lexer::tokenize() {
     std::vector<Token> tokens;
     Token tok;
-    while ((tok = nextToken()).type != END)
-    {
+    while ((tok = nextToken()).type != END) {
         tokens.push_back(tok);
     }
     return tokens;
