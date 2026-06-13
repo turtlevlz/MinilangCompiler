@@ -1,10 +1,12 @@
-#include "./lexer.h"
-#include "./error.h"
-#include "./token.h"
+#include "lexer.h"
+
 #include <cctype>
 #include <string>
 #include <unordered_set>
 #include <vector>
+
+#include "error.h"
+#include "token.h"
 
 bool isReserved(const std::string &word) {
     return RESERVED_WORDS.count(word) > 0;

@@ -1,9 +1,10 @@
 #pragma once
-#include "./ast.h"
-#include "./lexer.h"
-#include "./token.h"
 #include <string>
 #include <vector>
+
+#include "ast.h"
+#include "lexer.h"
+#include "token.h"
 
 class Parser {
   private:

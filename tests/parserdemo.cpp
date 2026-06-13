@@ -1,6 +1,7 @@
-#include "../src/parser.h"
 #include <iostream>
 #include <string>
+
+#include "../src/parser.h"
 
 int main() {
     std::string src = R"(

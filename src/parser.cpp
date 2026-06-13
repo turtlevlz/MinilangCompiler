@@ -1,6 +1,7 @@
-#include "./parser.h"
-#include "./error.h"
+#include "parser.h"
 #include <string>
+
+#include "error.h"
 
 Parser::Parser(const std::string &source) : lexer(source) {
     current = lexer.nextToken();

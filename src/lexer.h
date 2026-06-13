@@ -1,8 +1,9 @@
 #pragma once
-#include "./token.h"
 #include <string>
 #include <unordered_set>
 #include <vector>
+
+#include "token.h"
 
 const std::unordered_set<std::string> RESERVED_WORDS = {
     "var",  "int",   "float", "bool", "string", "if",
