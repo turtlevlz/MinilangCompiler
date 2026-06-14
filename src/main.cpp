@@ -35,8 +35,7 @@ int main(int argc, char *argv[]) {
             iropt = true;
             break;
         default:
-            std::cerr
-                << "Usage: ./compiler [--ast|--lexer|--parser|--ir] [file]\n";
+            std::cerr << "Usage: ./compiler [--lexer|--parser|--ir] [file]\n";
             return 1;
         }
     }
@@ -50,9 +49,14 @@ int main(int argc, char *argv[]) {
     std::string filename = argv[optind];
     std::ifstream file(filename);
 
+    if (!file.is_open()) {
+        std::cerr << "Error: could not open file\n";
+        return 3;
+    }
+
     if (filename.substr(filename.size() - 4) != ".min") {
         std::cerr << "Error: expected a .min file\n";
-        return 3;
+        return 4;
     }
 
     std::stringstream buffer;

@@ -6,7 +6,7 @@ A MiniLang Compiler implemented in C++.
 ```
 g++.
 make.
-C++17 or newer.
+C++17.
 ```
 
 ## Documentation
@@ -17,7 +17,7 @@ Documentation on specific components such as the Lexer and Parser can be found i
 
 To run this compiler, run the following in your terminal:
 
-```shell
+```bash
 make all
 ./compiler [file]
 ```
