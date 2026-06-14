@@ -213,7 +213,7 @@ void IR::prettyPrintIR(std::vector<instruction> &instructions) {
             std::cout << ins.destination << " = -" << ins.source1 << "\n";
             break;
         case INS_DECL:
-            std::cout << "Declare: " << ins.destination << " = " << ins.source1
+            std::cout << "Declare " << ins.destination << " : " << ins.source1
                       << "\n";
             break;
         case INS_PRINT:
