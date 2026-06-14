@@ -16,7 +16,7 @@ Function | Description |
 `readOp()` | Reads and creates an operator token. What type of operator token is created depends on if the operator is found in one of the unordered sets |
 `readSym()` | Reads and creates a token of type symbol, and validates it by searching for the symbol in the unordered set |
 `nextToken()` | Reads the current character and matches it to which read function it would call. For example, if the character being read is alphanumeric or _, it calls `readWord()` |
-`tokenize()` | Advances through the file and calls `nextToken()` until it finds a token of type `END`. Returns a vector of tokens.
+`tokenize()` | Advances through the file and calls `nextToken()` until it finds a token of type `END`. Returns a vector of tokens. |
 
 # Parser and AST
 Parser class takes a source string, and initializes a Lexer and a current Token. Each parse function in the parser returns a Node to create the AST.
@@ -80,9 +80,9 @@ Function | Description |
 `generate()` | Generates a vector of instructions. Calls `generateProgram(root)`. |
 
 # Main
-The main file of this compiler receives two arguments at most, a file, and options. Options allowed for the compiler are:
+The main file of this compiler receives two arguments at most, a file, and an option. Options allowed for the compiler are:
 ```
---lexer Lex the input, prints tokens.
---parser Lex and parse the input, prints the AST.
---ir Lex, parse, and generate Three-Address-Code. Prints TAC.
+--lexer     Lex the input, prints tokens.
+--parser    Lex and parse the input, prints the AST.
+--ir        Lex, parse, and generate Three-Address-Code. Prints TAC.
 ```

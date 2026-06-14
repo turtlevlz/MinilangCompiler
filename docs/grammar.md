@@ -11,7 +11,7 @@ OP_ARITH | Arithmetic operators: +, -, *, / |
 OP_RELATE | Relational operators: <, <=, >=, >, ==, != |
 OP_LOGIC | Logical operators: &&, ||, ! |
 SYMBOLS | Symbols: (), {}, ;, = |
-UNKNOWN | Unkown characters. Will call `error()` and exits. |
+UNKNOWN | Unknown characters. Will call `error()` and exit. |
 END | End of File |
 
 # Grammar
