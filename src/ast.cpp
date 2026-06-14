@@ -47,5 +47,8 @@ void prettyPrintAST(Node *node, int depth) {
         std::cout << indent << "Literal: " << n->value << "\n";
     } else if (identifierNode *n = dynamic_cast<identifierNode *>(node)) {
         std::cout << indent << "Identifier: " << n->name << "\n";
+    } else if (blockNode *n = dynamic_cast<blockNode *>(node)) {
+        for (Node *stmt : n->statements)
+            prettyPrintAST(stmt, depth);
     }
 }
