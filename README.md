@@ -3,6 +3,11 @@
 A MiniLang Compiler implemented in C++.
 
 ## Requirements:
+```
+g++.
+make.
+C++17 or newer.
+```
 
 ## Documentation
 
