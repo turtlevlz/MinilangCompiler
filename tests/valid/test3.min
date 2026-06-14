@@ -1,0 +1,14 @@
+var int i;
+var int sum;
+i = 0;
+sum = 0;
+while (i < 10)
+{
+    sum = sum + i;
+    i = i + 1;
+    if (sum > 20)
+    {
+        print(sum);
+    }
+}
+print(sum);

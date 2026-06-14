@@ -98,3 +98,5 @@ class identifierNode : public Node {
   public:
     std::string name;
 };
+
+void prettyPrintAST(Node *node, int depth = 0);

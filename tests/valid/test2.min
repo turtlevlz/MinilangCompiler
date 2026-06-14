@@ -1,0 +1,13 @@
+var int a;
+var bool flag;
+a = 20;
+flag = true;
+if (a > 10 && flag)
+{
+    print(a);
+}
+else
+{
+    a = 0;
+    print(a);
+}

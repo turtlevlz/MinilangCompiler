@@ -1,0 +1,7 @@
+var int x;
+var int y;
+var int z;
+x = 10;
+y = 5;
+z = x + y;
+print(z);

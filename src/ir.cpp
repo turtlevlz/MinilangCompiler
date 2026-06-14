@@ -1,5 +1,6 @@
 #include "ir.h"
 
+#include <iostream>
 #include <string>
 #include <vector>
 
@@ -200,4 +201,86 @@ std::string IR::generateExpr(Node *node) {
 std::vector<instruction> IR::generate() {
     generateProgram(root);
     return instructions;
+}
+
+void IR::prettyPrintIR(std::vector<instruction> &instructions) {
+    for (const instruction &ins : instructions) {
+        switch (ins.type) {
+        case INS_COPY:
+            std::cout << ins.destination << " = " << ins.source1 << "\n";
+            break;
+        case INS_NEGATE:
+            std::cout << ins.destination << " = -" << ins.source1 << "\n";
+            break;
+        case INS_DECL:
+            std::cout << "Declare: " << ins.destination << " = " << ins.source1
+                      << "\n";
+            break;
+        case INS_PRINT:
+            std::cout << "print " << ins.source1 << "\n";
+            break;
+        case INS_ADD:
+            std::cout << ins.destination << " = " << ins.source1 << " + "
+                      << ins.source2 << "\n";
+            break;
+        case INS_SUB:
+            std::cout << ins.destination << " = " << ins.source1 << " - "
+                      << ins.source2 << "\n";
+            break;
+        case INS_MUL:
+            std::cout << ins.destination << " = " << ins.source1 << " * "
+                      << ins.source2 << "\n";
+            break;
+        case INS_DIV:
+            std::cout << ins.destination << " = " << ins.source1 << " / "
+                      << ins.source2 << "\n";
+            break;
+        case INS_NOT:
+            std::cout << ins.destination << " = !" << ins.source1 << "\n";
+            break;
+        case INS_AND:
+            std::cout << ins.destination << " = " << ins.source1 << " && "
+                      << ins.source2 << "\n";
+            break;
+        case INS_OR:
+            std::cout << ins.destination << " = " << ins.source1 << " || "
+                      << ins.source2 << "\n";
+            break;
+        case INS_LESS:
+            std::cout << ins.destination << " = " << ins.source1 << " < "
+                      << ins.source2 << "\n";
+            break;
+        case INS_GREATER:
+            std::cout << ins.destination << " = " << ins.source1 << " > "
+                      << ins.source2 << "\n";
+            break;
+        case INS_LESS_EQUAL:
+            std::cout << ins.destination << " = " << ins.source1
+                      << " <= " << ins.source2 << "\n";
+            break;
+        case INS_GREATER_EQUAL:
+            std::cout << ins.destination << " = " << ins.source1
+                      << " >= " << ins.source2 << "\n";
+            break;
+        case INS_EQUAL:
+            std::cout << ins.destination << " = " << ins.source1
+                      << " == " << ins.source2 << "\n";
+            break;
+        case INS_NOT_EQUAL:
+            std::cout << ins.destination << " = " << ins.source1
+                      << " != " << ins.source2 << "\n";
+            break;
+
+        case INS_LABEL:
+            std::cout << ins.destination << ":\n";
+            break;
+        case INS_GOTO:
+            std::cout << "goto " << ins.destination << "\n";
+            break;
+        case INS_IF_FALSE_GOTO:
+            std::cout << "ifFalse " << ins.source1 << " goto "
+                      << ins.destination << "\n";
+            break;
+        }
+    }
 }

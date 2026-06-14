@@ -20,3 +20,7 @@ struct Token {
     std::string value;
     int line, col;
 };
+
+const std::string TOKEN_NAMES[] = {
+    "RESERVED", "ID",        "INT_LIT",  "FLOAT_LIT", "STRING_LIT",
+    "OP_ARIT",  "OP_RELATE", "OP_LOGIC", "SYMBOL",    "UNKNOWN"};

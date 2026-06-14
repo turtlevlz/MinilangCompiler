@@ -38,6 +38,15 @@ struct instruction {
     std::string source2;
 };
 
+const std::string INS_NAMES[] = {
+    "INS_COPY",    "INS_NEGATE",       "INS_DECL",
+    "INS_PRINT",   "INS_ADD",          "INS_SUB",
+    "INS_MUL",     "INS_DIV",          "INS_NOT",
+    "INS_AND",     "INS_OR",           "INS_LESS",
+    "INS_GREATER", "INS_LESS_EQUAL",   "INS_GREATER_EQUAL",
+    "INS_EQUAL",   "INS_NOT_EQUAL",    "INS_LABEL",
+    "INS_GOTO",    "INS_IF_FALSE_GOTO"};
+
 class IR {
   private:
     std::vector<instruction> instructions;
@@ -61,4 +70,5 @@ class IR {
   public:
     IR(programNode *root) : root(root), tempCount(0), labelCount(0) {}
     std::vector<instruction> generate();
+    void prettyPrintIR(std::vector<instruction> &instructions);
 };
